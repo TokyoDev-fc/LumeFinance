@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lume Finance | Criado por Lorenzo.dev</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">LF</div>
+        <div>
+          <h1>Lume Finance</h1>
+          <p>Controle financeiro simples, bonito e eficiente</p>
+        </div>
+      </div>
+
+      <div class="topbar-right" id="topbarRight">
+        <span class="user-pill hidden" id="userPill"></span>
+        <button class="btn ghost hidden" id="logoutBtn">Sair</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="auth-wrap glass" id="authSection">
+        <div class="auth-left">
+          <span class="tag">Controle financeiro</span>
+          <h2>Organize seu dinheiro de forma clara e fácil de entender.</h2>
+          <p>
+            Cadastre receitas, despesas e metas em um painel simples,
+            visual e funcional para acompanhar sua evolução financeira.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-card">
+              <span>📊</span>
+              <div>
+                <strong>Dashboard simples</strong>
+                <p>Veja seu saldo, entradas, saídas e economia do mês com facilidade.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span>🎯</span>
+              <div>
+                <strong>Metas financeiras</strong>
+                <p>Crie objetivos e acompanhe o progresso de cada um deles.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span>📝</span>
+              <div>
+                <strong>Controle de transações</strong>
+                <p>Adicione, edite e exclua movimentações sempre que precisar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="signature large-signature">
+            Criado por <strong>Lorenzo.dev</strong>
+          </div>
+        </div>
+
+        <div class="auth-right">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="login">Entrar</button>
+            <button class="tab-btn" data-tab="register">Criar conta</button>
+          </div>
+
+          <form id="loginForm" class="auth-form active">
+            <h3>Entrar</h3>
+
+            <label>
+              <span>Email</span>
+              <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required />
+            </label>
+
+            <label>
+              <span>Senha</span>
+              <input type="password" id="loginPassword" placeholder="Digite sua senha" required />
+            </label>
+
+            <button type="submit" class="btn primary">Entrar</button>
+          </form>
+
+          <form id="registerForm" class="auth-form">
+            <h3>Criar conta</h3>
+
+            <label>
+              <span>Nome</span>
+              <input type="text" id="registerName" placeholder="Seu nome" required />
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input type="email" id="registerEmail" placeholder="seuemail@exemplo.com" required />
+            </label>
+
+            <label>
+              <span>Senha</span>
+              <input type="password" id="registerPassword" placeholder="Crie uma senha" required />
+            </label>
+
+            <button type="submit" class="btn primary">Criar conta</button>
+          </form>
+
+          <p class="auth-note">Projeto desenvolvido por <strong>Lorenzo.dev</strong></p>
+        </div>
+      </section>
+
+      <section class="dashboard hidden" id="dashboardSection">
+        <aside class="sidebar glass">
+          <div>
+            <div class="sidebar-header">
+              <span class="tag">Painel principal</span>
+              <h3>Lume Finance</h3>
+              <p>Seu controle financeiro em um só lugar</p>
+            </div>
+
+            <nav class="sidebar-nav">
+              <button class="nav-item active">Dashboard</button>
+              <button class="nav-item" type="button" disabled>Resumo mensal</button>
+              <button class="nav-item" type="button" disabled>Metas e controle</button>
+            </nav>
+          </div>
+
+          <div class="sidebar-bottom">
+            <div class="mini-panel">
+              <span class="mini-title">Resumo rápido</span>
+              <div class="mini-line">
+                <span>Saldo atual</span>
+                <strong id="sideBalance">R$ 0,00</strong>
+              </div>
+              <div class="mini-line">
+                <span>Metas ativas</span>
+                <strong id="sideGoalsCount">0</strong>
+              </div>
+              <div class="mini-line">
+                <span>Transações</span>
+                <strong id="sideTransactionsCount">0</strong>
+              </div>
+            </div>
+
+            <div class="signature">
+              Criado por <strong>Lorenzo.dev</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="dashboard-main">
+          <div class="hero-card glass">
+            <div>
+              <span class="tag">Visão geral</span>
+              <h2>Seu painel financeiro</h2>
+              <p>Veja suas movimentações, metas e resultados de forma simples.</p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn primary" id="openTransactionModal">Nova transação</button>
+              <button class="btn secondary" id="openGoalModal">Nova meta</button>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            <div class="stat-card glass">
+              <span>Saldo Atual</span>
+              <strong id="balanceValue">R$ 0,00</strong>
+              <small id="balanceHint">Acompanhe sua situação financeira atual.</small>
+            </div>
+
+            <div class="stat-card glass income">
+              <span>Receitas</span>
+              <strong id="incomeValue">R$ 0,00</strong>
+              <small>Total de entradas registradas.</small>
+            </div>
+
+            <div class="stat-card glass expense">
+              <span>Despesas</span>
+              <strong id="expenseValue">R$ 0,00</strong>
+              <small>Total de saídas registradas.</small>
+            </div>
+
+            <div class="stat-card glass">
+              <span>Economia do mês</span>
+              <strong id="savingsValue">R$ 0,00</strong>
+              <small id="savingsHint">Veja o resultado do mês atual.</small>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel glass">
+              <div class="panel-header">
+                <div>
+                  <span class="tag">Gráfico</span>
+                  <h3>Desempenho financeiro</h3>
+                </div>
+              </div>
+
+              <div class="chart-wrap">
+                <canvas id="overviewChart"></canvas>
+              </div>
+            </section>
+
+            <section class="panel glass">
+              <div class="panel-header">
+                <div>
+                  <span class="tag">Insights</span>
+                  <h3>Resumo automático</h3>
+                </div>
+              </div>
+
+              <div class="insights-list" id="insightsList"></div>
+            </section>
+          </div>
+
+          <div class="content-grid bottom-grid">
+            <section class="panel glass">
+              <div class="panel-header filter-header">
+                <div>
+                  <span class="tag">Transações</span>
+                  <h3>Movimentações</h3>
+                </div>
+
+                <div class="filters">
+                  <input type="text" id="searchInput" placeholder="Buscar descrição..." />
+                  <select id="filterType">
+                    <option value="all">Todos</option>
+                    <option value="income">Receitas</option>
+                    <option value="expense">Despesas</option>
+                  </select>
+                  <select id="filterMonth">
+                    <option value="all">Todos os meses</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Descrição</th>
+                      <th>Categoria</th>
+                      <th>Tipo</th>
+                      <th>Data</th>
+                      <th>Valor</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="empty-box hidden" id="transactionsEmpty">
+                Nenhuma transação encontrada.
+              </div>
+            </section>
+
+            <section class="panel glass">
+              <div class="panel-header">
+                <div>
+                  <span class="tag">Metas</span>
+                  <h3>Objetivos financeiros</h3>
+                </div>
+              </div>
+
+              <div class="goals-list" id="goalsList"></div>
+
+              <div class="empty-box hidden" id="goalsEmpty">
+                Nenhuma meta criada ainda.
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="transactionModal">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h3 id="transactionModalTitle">Nova transação</h3>
+        <button class="icon-btn" id="closeTransactionModal">✕</button>
+      </div>
+
+      <form id="transactionForm" class="modal-form">
+        <input type="hidden" id="transactionId" />
+
+        <label>
+          <span>Descrição</span>
+          <input type="text" id="transactionDescription" placeholder="Ex: Salário, mercado, gasolina" required />
+        </label>
+
+        <div class="grid-2">
+          <label>
+            <span>Tipo</span>
+            <select id="transactionType" required>
+              <option value="income">Receita</option>
+              <option value="expense">Despesa</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Categoria</span>
+            <select id="transactionCategory" required>
+              <option value="Salário">Salário</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Investimentos">Investimentos</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Moradia">Moradia</option>
+              <option value="Lazer">Lazer</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Educação">Educação</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            <span>Valor</span>
+            <input type="number" id="transactionAmount" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+
+          <label>
+            <span>Data</span>
+            <input type="date" id="transactionDate" required />
+          </label>
+        </div>
+
+        <button type="submit" class="btn primary">Salvar transação</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="goalModal">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h3 id="goalModalTitle">Nova meta</h3>
+        <button class="icon-btn" id="closeGoalModal">✕</button>
+      </div>
+
+      <form id="goalForm" class="modal-form">
+        <input type="hidden" id="goalId" />
+
+        <label>
+          <span>Nome da meta</span>
+          <input type="text" id="goalName" placeholder="Ex: Viagem, carro, reserva" required />
+        </label>
+
+        <div class="grid-2">
+          <label>
+            <span>Valor alvo</span>
+            <input type="number" id="goalTarget" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+
+          <label>
+            <span>Valor atual</span>
+            <input type="number" id="goalCurrent" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+        </div>
+
+        <button type="submit" class="btn primary">Salvar meta</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
